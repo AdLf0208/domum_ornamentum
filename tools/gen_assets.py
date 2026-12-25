@@ -23,11 +23,11 @@ NS = "domum_ornamentum"
 
 # (name, display name, block template, hardness, texture RGB base, motif)
 BLOCKS = [
-    ("architectscutter", "Architect's Cutter", "minecraft:barrel", 3.5, (126, 104, 86), "cutter"),
-    ("blockpaperwall", "Paper Wall", "minecraft:bricks", 3.0, (206, 186, 146), "lattice"),
-    ("blocktiledpaperwall", "Tiled Paper Wall", "minecraft:bricks", 3.0, (192, 174, 140), "tile"),
-    ("blockpillar", "Pillar", "minecraft:stone_bricks", 3.0, (162, 154, 142), "flute"),
-    ("blockypillar", "Y Pillar", "minecraft:stone_bricks", 3.0, (150, 142, 132), "y"),
+    ("architectscutter", "Architect's Cutter", "minecraft:stone", 3.5, (126, 104, 86), "cutter"),
+    ("blockpaperwall", "Paper Wall", "minecraft:stone", 3.0, (206, 186, 146), "lattice"),
+    ("blocktiledpaperwall", "Tiled Paper Wall", "minecraft:stone", 3.0, (192, 174, 140), "tile"),
+    ("blockpillar", "Pillar", "minecraft:stone", 3.0, (162, 154, 142), "flute"),
+    ("blockypillar", "Y Pillar", "minecraft:stone", 3.0, (150, 142, 132), "y"),
 ]
 
 # Jar's `data/domum_ornamentum/tags/block/default.json` inventory, regenerated
@@ -137,6 +137,9 @@ def build() -> dict[Path, bytes | str]:
                 "all": f"{NS}:block/{name}"}}, indent=2) + "\n"
         files[Path(f"assets/{NS}/models/item/{name}.json")] = json.dumps(
             {"parent": f"{NS}:block/{name}"}, indent=2) + "\n"
+        files[Path(f"assets/{NS}/items/{name}.json")] = json.dumps(
+            {"model": {"type": "minecraft:model", "model": f"{NS}:item/{name}"}},
+            indent=2) + "\n"
         files[Path(f"assets/{NS}/textures/block/{name}.png")] = texture(base, motif)
         files[Path(f"data/{NS}/loot_table/blocks/{name}.json")] = json.dumps({
             "type": "minecraft:block",
@@ -168,11 +171,20 @@ def build() -> dict[Path, bytes | str]:
             body["count"] = count
         files[Path(f"data/{NS}/recipe/{name}.json")] = json.dumps(body, indent=2) + "\n"
 
-    # Regenerated material tags from the jar inventory.
+    # Regenerated material tags from the jar inventory. The jar's
+    # `#c:stones`/`#c:strings` convention tags do not exist in a vanilla-only
+    # Horizon registry, so their vanilla members are listed directly (a
+    # dangling tag reference failed the resource pack with "unresolved block
+    # tags").
+    stones = [
+        "minecraft:stone", "minecraft:cobblestone", "minecraft:granite",
+        "minecraft:diorite", "minecraft:andesite", "minecraft:deepslate",
+        "minecraft:tuff", "minecraft:calcite", "minecraft:dripstone_block",
+    ]
     for tag, values in [
         ("default", DEFAULT_MATERIALS),
         ("paper_wall_frame", ["#minecraft:planks", f"#{NS}:default"]),
-        ("paper_wall_center", ["#minecraft:planks", "#c:stones", f"#{NS}:default"]),
+        ("paper_wall_center", ["#minecraft:planks", *stones, f"#{NS}:default"]),
         ("pillar_materials", ["minecraft:bricks", "minecraft:deepslate",
                               "minecraft:cobbled_deepslate",
                               "minecraft:polished_blackstone",

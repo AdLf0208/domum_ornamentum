@@ -5,7 +5,7 @@ description = """A clean-room Horizon port of Domum Ornamentum's Architect's Cut
 its shaped crafting recipe, and the first materially textured decorative block family (paper walls
 and pillars) cut from vanilla material blocks through the mod's own `architects_cutter` recipe
 kind, carrying the source material and variant in item components."""
-authors = ["LDTTeam, OrionDevelopment", "AdLf0208"]
+authors = ["LDTTeam", "OrionDevelopment", "AdLf0208"]
 api = "0.2"
 side = "both"
 capabilities = ["registries"]

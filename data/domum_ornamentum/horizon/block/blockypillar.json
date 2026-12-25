@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:stone_bricks",
+  "template": "minecraft:stone",
   "properties": {
     "hardness": 3.0,
     "explosion_resistance": 3.0,
