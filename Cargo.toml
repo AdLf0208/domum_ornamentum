@@ -1,0 +1,12 @@
+[package]
+# Clean-room Rust rewrite of Domum Ornamentum 1.0.237 (ldtteam/Domum-Ornamentum).
+# GPL-3.0-only: this source and the port are published under the same licence.
+name = "domum_ornamentum"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "Domum Ornamentum for Horizon: the Architect's Cutter and materially textured decorative blocks"
+publish = false
+
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }

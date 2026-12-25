@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:bricks",
+  "properties": {
+    "hardness": 3.0,
+    "explosion_resistance": 3.0,
+    "requires_tool": false,
+    "sounds": "minecraft:stone",
+    "occludes": true
+  }
+}

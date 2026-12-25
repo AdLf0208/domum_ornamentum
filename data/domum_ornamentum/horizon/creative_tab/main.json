@@ -1,0 +1,11 @@
+{
+  "title": "itemGroup.domum_ornamentum.tab",
+  "icon": "domum_ornamentum:architectscutter",
+  "items": [
+    "domum_ornamentum:architectscutter",
+    "domum_ornamentum:blockpaperwall",
+    "domum_ornamentum:blocktiledpaperwall",
+    "domum_ornamentum:blockpillar",
+    "domum_ornamentum:blockypillar"
+  ]
+}
